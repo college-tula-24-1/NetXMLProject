@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<employees>
+	<employee position="manager">
+		<name>Bobby</name>
+		<birthDate>12.5.1998</birthDate>
+		<salary>120000</salary>
+		<company>
+			<title>Yandex</title>
+		</company>
+	</employee>
+	
+	<employee>
+		<name>Tommy</name>
+		<birthDate>24.11.2001</birthDate>
+		<salary>110000</salary>
+		<company>
+			<title>Ozon</title>
+		</company>
+	</employee>
+</employees>
