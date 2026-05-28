@@ -1,11 +1,15 @@
 ﻿using NetXMLProject;
 using System.Xml;
+using System.Xml.Linq;
+using System.Xml.Serialization;
 
-//XmlNode node;
-//XmlDocument doc;
-//XmlElement element;
-//XmlAttribute attribute;
-//XmlText text;
+
+Employee mikky = new()
+{
+    Name = "Mikky",
+    BirthDate = new DateTime(2001, 11, 20),
+    Salary = 120000
+};
 
 List<Employee> employees = new()
 {
@@ -24,31 +28,16 @@ List<Employee> employees = new()
     },
 };
 
-XmlDocument document = new XmlDocument();
-XmlElement root = document.CreateElement("employees");
-document.AppendChild(root);
+XmlSerializer serializer = new XmlSerializer(typeof(Employee));
 
-foreach(Employee employee in employees)
+string fileName = "mikky.xml";
+using(FileStream fs = new FileStream(fileName, FileMode.OpenOrCreate))
 {
-    var xmlEmployee = document.CreateElement(employee.GetType().Name.ToLower());
-    
-    var xmlName = document.CreateElement(nameof(employee.Name).ToLower());
-    var xmlNameValue = document.CreateTextNode(employee.Name);
-    xmlName.AppendChild(xmlNameValue);
-
-    var xmlDate = document.CreateElement(nameof(employee.BirthDate).ToLower());
-    var xmlDateValue = document.CreateTextNode(employee.BirthDate.ToShortDateString());
-    xmlDate.AppendChild(xmlDateValue);
-
-    var xmlSalary = document.CreateElement(nameof(employee.Salary).ToLower());
-    var xmlSalaryValue = document.CreateTextNode(employee.Salary.ToString());
-    xmlSalary.AppendChild(xmlSalaryValue);
-
-    xmlEmployee.AppendChild(xmlName);
-    xmlEmployee.AppendChild(xmlDate);
-    xmlEmployee.AppendChild(xmlSalary);
-
-    root.AppendChild(xmlEmployee);
+    serializer.Serialize(fs, mikky);
 }
 
-document.Save("employees.xml");
+XmlSerializer listSerializer = new XmlSerializer(typeof(List<Employee>));
+using(FileStream fs = File.OpenWrite("employees_ser.xml"))
+{
+    listSerializer.Serialize(fs, employees);
+}
